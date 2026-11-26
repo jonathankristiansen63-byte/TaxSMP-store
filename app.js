@@ -8,6 +8,11 @@
     const DISCORD_INVITE = "https://discord.gg/3eSTqYaAuR";
     const SERVER_IP = "taxsmp.net";
 
+    // Black Friday banner. It only shows while Tebex reports a discount (so
+    // the page never promises a sale that checkout doesn't charge) and stops
+    // at `endsAt`. Add ?sale to the URL to preview it without a Tebex sale.
+    const SALE = { title: "Black Friday Sale", endsAt: "2026-12-01T00:00:00+01:00" };
+
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -393,6 +398,7 @@
             renderKeys();
             renderGems();
             setCategoryArt();
+            renderSaleBar();
             $("#loading")?.classList.add("hidden");
         } catch (err) {
             console.error(err);
@@ -566,6 +572,34 @@
                 requestAddToCart(pkg, q);
             });
         });
+    };
+
+    /* ========== Black Friday sale bar ========== */
+    let saleTimer = null;
+    const renderSaleBar = () => {
+        const bar = $("#sale-bar");
+        if (!bar) return;
+        const end = Date.parse(SALE.endsAt);
+        const preview = new URLSearchParams(location.search).has("sale");
+        const pcts = [...storeData.ranks, ...storeData.keys, ...storeData.gems]
+            .map(saleInfo).filter(s => s.onSale).map(s => s.pct);
+        const live = (pcts.length > 0 || preview) && Number.isFinite(end) && end > Date.now();
+        bar.classList.toggle("hidden", !live);
+        clearInterval(saleTimer);
+        if (!live) return;
+        const max = pcts.length ? Math.max(...pcts) : 50;
+        $("#sale-pill").textContent = pcts.length && !pcts.every(p => p === max) ? `UP TO ${max}% OFF` : `${max}% SALE`;
+        $("#sale-title").textContent = SALE.title;
+        const pad = (n) => String(n).padStart(2, "0");
+        const tick = () => {
+            const left = Math.max(0, end - Date.now());
+            if (left <= 0) { bar.classList.add("hidden"); clearInterval(saleTimer); return; }
+            const s = Math.floor(left / 1000);
+            const parts = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+            bar.querySelectorAll("[data-t]").forEach(el => { el.textContent = pad(parts[el.dataset.t]); });
+        };
+        tick();
+        saleTimer = setInterval(tick, 1000);
     };
 
     /* ========== Live counts (players online + Discord) ========== */

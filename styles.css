@@ -311,6 +311,84 @@ img.img-missing { opacity: 0.05; }
 .store-main { position: relative; padding-bottom: 20px; }
 
 /* ====================================================== */
+/* BLACK FRIDAY SALE BAR                                   */
+/* ====================================================== */
+
+.sale-bar {
+    position: relative;
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 20px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, #141e38, #0b1222);
+    border: 1px solid rgba(56, 232, 255, 0.18);
+    box-shadow: var(--panel-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+.sale-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 140% at 50% 0%, rgba(56, 232, 255, 0.10), transparent 70%);
+    pointer-events: none;
+}
+.sale-pill {
+    justify-self: start;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #5ff0ff, #19c6e6);
+    color: #04202a;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 0 24px rgba(56, 232, 255, 0.45);
+}
+.sale-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #fff;
+    white-space: nowrap;
+    text-shadow: 0 0 18px rgba(56, 232, 255, 0.45);
+    animation: sale-glow 2.6s ease-in-out infinite;
+}
+@keyframes sale-glow {
+    0%, 100% { text-shadow: 0 0 14px rgba(56, 232, 255, 0.35); }
+    50% { text-shadow: 0 0 28px rgba(56, 232, 255, 0.8); }
+}
+.sale-timer { justify-self: end; display: flex; gap: 8px; }
+.sale-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 56px;
+    padding: 6px 6px 5px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(56, 232, 255, 0.28);
+}
+.sale-unit b { font-size: 22px; font-weight: 800; line-height: 1.1; color: #5ff0ff; font-variant-numeric: tabular-nums; }
+.sale-unit small { font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mute); }
+
+@media (max-width: 960px) {
+    .sale-bar { grid-template-columns: 1fr; justify-items: center; gap: 12px; text-align: center; }
+    .sale-pill, .sale-timer { justify-self: center; }
+    .sale-title { white-space: normal; font-size: 24px; }
+}
+@media (max-width: 560px) {
+    .sale-title { font-size: 20px; }
+    .sale-unit { min-width: 48px; }
+    .sale-unit b { font-size: 19px; }
+}
+
+/* ====================================================== */
 /* CATEGORY CARDS                                          */
 /* ====================================================== */
 

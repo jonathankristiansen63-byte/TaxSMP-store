@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=20261026-6" />
+    <link rel="stylesheet" href="styles.css?v=20261126-1" />
     <script defer src="https://js.tebex.io/v/1.js"></script>
 </head>
 <body class="store-page">
@@ -128,6 +128,18 @@
         </section>
 
         <main class="store-main">
+            <!-- Black Friday banner (shown while Tebex runs the sale, until SALE.endsAt) -->
+            <section class="sale-bar hidden" id="sale-bar" aria-label="Black Friday sale">
+                <span class="sale-pill" id="sale-pill">50% SALE</span>
+                <h2 class="sale-title" id="sale-title">Black Friday Sale</h2>
+                <div class="sale-timer" id="sale-timer" aria-label="Time left in the sale">
+                    <span class="sale-unit"><b data-t="d">00</b><small>Days</small></span>
+                    <span class="sale-unit"><b data-t="h">00</b><small>Hrs</small></span>
+                    <span class="sale-unit"><b data-t="m">00</b><small>Min</small></span>
+                    <span class="sale-unit"><b data-t="s">00</b><small>Sec</small></span>
+                </div>
+            </section>
+
             <!-- Category cards -->
             <section class="category-hub" id="category-hub">
                 <a class="cat-card cat-ranks" href="#ranks-section">
@@ -335,6 +347,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="app.js?v=20261026-6"></script>
+    <script src="app.js?v=20261126-1"></script>
 </body>
 </html>
