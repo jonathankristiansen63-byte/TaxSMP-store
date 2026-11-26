@@ -52,7 +52,7 @@
         const now = pkg.total_price != null ? Number(pkg.total_price) : base;
         const was = base + discount;                    // price before the sale
         const onSale = discount > 0.001 && was > now + 0.001;
-        return { was, now, onSale, pct: onSale ? Math.round((1 - now / was) * 100) : 0, currency: pkg.currency || "USD" };
+        return { was, now, onSale, pct: onSale ? Math.round((discount / was) * 100) : 0, currency: pkg.currency || "USD" };
     };
     // The price to charge / add to cart (already discounted by Tebex).
     const effectivePrice = (pkg) => saleInfo(pkg).now;
@@ -64,11 +64,6 @@
             ? `<span class="price-was">${fmt(s.was * qty, s.currency)}</span><span class="price-now">${fmt(s.now * qty, s.currency)}</span>`
             : fmt(s.now * qty, s.currency);
     };
-    const dealBadge = (pkg) => {
-        const s = saleInfo(pkg);
-        return s.onSale ? `<span class="deal-badge">🔥 ${s.pct}% off</span>` : "";
-    };
-
     const sanitize = (html) => {
         const div = document.createElement("div");
         // Block-level tags count as line breaks so "<p>a</p><p>b</p>" gives two perks.
@@ -427,7 +422,7 @@
                     <div class="rank-row-main">
                         <span class="rank-row-icon">${rank.image ? `<img src="${esc(rank.image)}" alt="" loading="lazy" />` : "👑"}</span>
                         <div class="rank-row-title">
-                            <h3>${esc(rank.name)} ${dealBadge(rank)}</h3>
+                            <h3>${esc(rank.name)}</h3>
                             <span>${periodLabel(rank)}</span>
                         </div>
                         <p class="rank-row-preview">${preview}</p>
@@ -527,7 +522,6 @@
             const fixedQty = k.type === "subscription";
             return `
                 <article class="key-card tint-${tintFor(k, i, palette)}" data-key="${k.id}">
-                    ${dealBadge(k)}
                     ${k.id === bestId ? `<span class="value-badge">★ Best value</span>` : ""}
                     <div class="key-image-wrap">
                         ${k.image ? `<img src="${esc(k.image)}" alt="${esc(k.name)}" loading="lazy" />` : ""}
